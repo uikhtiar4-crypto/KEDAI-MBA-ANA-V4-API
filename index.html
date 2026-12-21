@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087f5b">
+<title>Kedai Mba Ana</title>
+<style>
+:root{--green:#087f5b;--green2:#10b981;--mint:#d9fbef;--ink:#18352d;--muted:#71847c;--bg:#f3faf6;--line:#e0eee7;--white:#fff;--shadow:0 12px 35px #0b513014}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;transition:transform .16s,filter .16s,box-shadow .16s}button:active,.tap:active{transform:scale(.96);filter:brightness(.96)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #65d9b0;outline-offset:2px}
+#splash{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(145deg,#056448,#10b981);color:white;transition:opacity .35s,visibility .35s}#splash.hide{opacity:0;visibility:hidden}.splash-inner{text-align:center;animation:float .9s cubic-bezier(.2,.8,.2,1) infinite alternate}.logo{width:92px;height:92px;border-radius:30px;background:#fff;color:var(--green);display:grid;place-items:center;font-size:43px;margin:0 auto 16px;box-shadow:0 14px 35px #003d2c44}.splash-name{font-size:25px;font-weight:900;letter-spacing:.2px}.splash-sub{opacity:.85;font-size:13px;margin-top:5px}@keyframes float{from{transform:translateY(7px) rotate(-4deg) scale(.96)}to{transform:translateY(-9px) rotate(4deg) scale(1.04)}}
+.logo{animation:logoGlow 1.4s ease-in-out infinite alternate}
+@keyframes logoGlow{from{box-shadow:0 12px 30px #003d2c33}to{box-shadow:0 18px 42px #b8ffe877}}
+body{background:radial-gradient(circle at 8% 0%,#e2fff1 0,transparent 30%),radial-gradient(circle at 100% 35%,#e7f8ef 0,transparent 28%),var(--bg)}
+.card,.cart,.auth-card{box-shadow:0 16px 42px #0b513012,0 2px 8px #0b513008}
+.card{transition:transform .22s ease,box-shadow .22s ease}
+.card:focus-within{box-shadow:0 18px 42px #087f5b20;transform:translateY(-2px)}
+button{ -webkit-tap-highlight-color:transparent}
+.toast{left:50%;bottom:26px;display:flex;align-items:center;justify-content:center;gap:9px;transform:translate(-50%,22px) scale(.88);opacity:0;min-width:205px;max-width:calc(100vw - 32px);white-space:normal;text-align:left;padding:13px 18px;border:1px solid #ffffffc9;background:linear-gradient(135deg,#ffffffd9,#edfff6c9);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);color:#174a38;border-radius:20px;box-shadow:0 18px 48px #063d2b2b,inset 0 1px 0 #ffffff;transition:opacity .2s ease,transform .48s cubic-bezier(.18,1.4,.32,1);font-size:13px;font-weight:750;z-index:50;overflow:hidden}
+.toast:after{content:"";position:absolute;top:-70%;left:-35%;width:28%;height:240%;background:linear-gradient(90deg,transparent,#ffffff8c,transparent);transform:rotate(24deg);animation:glassShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes glassShine{0%,65%{left:-40%;opacity:0}75%{opacity:.9}100%{left:120%;opacity:0}}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast-icon{flex:0 0 25px;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#d9fbea;color:#078052;font-size:15px;font-weight:950;box-shadow:0 2px 8px #087f5b18;animation:iconPop .48s cubic-bezier(.18,1.5,.35,1) both}
+@keyframes iconPop{0%{transform:scale(.25) rotate(-25deg);opacity:0}65%{transform:scale(1.18) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.toast.error{background:linear-gradient(135deg,#fffaf8e8,#fff0ece8);color:#9b392d}
+.toast.error .toast-icon{background:#ffe1dc;color:#b63d30}
+.toast.info .toast-icon{background:#e4f5ff;color:#28739b}
+@media(prefers-reduced-motion:reduce){.toast:after{animation:none}.toast-icon{animation:none}}}
+#auth{min-height:100vh;display:none;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(circle at 15% 10%,#d6f9e9,transparent 35%),radial-gradient(circle at 90% 90%,#d9f4e9,transparent 30%),var(--bg)}.auth-card{width:min(100%,420px);background:white;border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}.auth-brand{text-align:center;margin-bottom:22px}.auth-logo{width:62px;height:62px;border-radius:21px;background:var(--mint);display:grid;place-items:center;font-size:32px;margin:0 auto 12px}.auth-brand h1{font-size:24px;margin:0;font-weight:900}.auth-brand p{font-size:13px;color:var(--muted);margin:6px 0 0}.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef7f2;padding:5px;border-radius:15px;margin-bottom:20px}.tabs button{border:0;background:transparent;padding:11px;border-radius:11px;color:var(--muted);font-weight:800}.tabs button.active{background:white;color:var(--green);box-shadow:0 3px 10px #0b513014}.field{margin:12px 0}.field label{display:block;font-size:12px;font-weight:750;color:#536b60;margin:0 0 6px}.field input{width:100%;border:1px solid #dceae2;border-radius:13px;padding:13px 14px;background:#fbfefc;color:var(--ink)}.primary{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(100deg,#087f5b,#10b981);color:white;font-weight:850;box-shadow:0 8px 18px #0b9b6b2b;margin-top:8px}.auth-note{font-size:11px;line-height:1.5;color:#84948c;text-align:center;margin:14px 2px 0}.auth-error{font-size:12px;color:#bd3b35;min-height:18px;margin:8px 2px}
+header{background:linear-gradient(130deg,#056448,#0da979);color:#fff;padding:24px 18px 27px;border-radius:0 0 28px 28px;box-shadow:0 10px 25px #087f5b20}.head,main{max-width:850px;margin:auto}.head-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:11px;letter-spacing:1.8px;opacity:.85;font-weight:800}.title{font-size:29px;font-weight:900;margin:4px 0}.sub{font-size:13px;opacity:.9}.user-chip{background:#ffffff20;border:1px solid #ffffff3b;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:750;white-space:nowrap}.logout{border:1px solid #ffffff55;color:white;background:#ffffff18;border-radius:10px;padding:7px 9px;font-size:11px;margin-top:9px}
+main{padding:0 14px 40px}.section-title{font-size:18px;font-weight:900;margin:22px 2px 12px;display:flex;align-items:center;gap:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,.cart{background:white;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}.food-emoji{height:94px;border-radius:15px;background:linear-gradient(135deg,#e8fff4,#d6f5e7);display:grid;place-items:center;font-size:49px;margin-bottom:11px}.food-name{font-weight:850;font-size:15px}.price{color:var(--green);font-weight:900;margin:4px 0 10px}.card label,.cart label,.settings label{display:block;font-size:11px;color:var(--muted);font-weight:750;margin:9px 0 5px}.card select,.card input,.cart input,.cart textarea,.settings input{width:100%;border:1px solid #dceae2;border-radius:11px;background:#fbfefc;padding:10px;color:var(--ink);font-size:13px}.stepper{display:flex;align-items:center;gap:8px}.stepper button{width:38px;height:38px;padding:0;border:0;border-radius:12px;background:var(--mint);color:var(--green);font-size:22px;font-weight:800}.stepper input{height:38px;text-align:center;font-weight:850;max-width:70px;padding:5px}.add{background:var(--green);color:white;width:100%;margin-top:12px;padding:11px;border:0;border-radius:12px;font-size:12px;font-weight:850}.empty{color:var(--muted);font-size:13px;padding:8px 0}.cart-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #edf4ef;font-size:13px}.cart-row:last-of-type{border-bottom:0}.item-info{min-width:0}.item-info strong{display:block}.item-info small{color:var(--muted)}.remove{background:#fff0ed;color:#b63d30;padding:7px 9px;font-size:11px;border:0;border-radius:9px;align-self:center}.total{display:flex;justify-content:space-between;border-top:1px dashed #c9ddd1;margin-top:10px;padding-top:14px;font-weight:900;font-size:18px}.checkout{background:linear-gradient(100deg,#087f5b,#10b981);color:white;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font-weight:850;box-shadow:0 8px 18px #0b9b6b25}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:9px 2px}.settings{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}.settings summary{font-weight:850;cursor:pointer;font-size:13px}.settings p{font-size:11px;color:var(--muted);line-height:1.5}.notice{display:none;background:#fff5df;color:#765216;padding:10px 12px;border-radius:10px;font-size:12px;margin-top:10px}.success{background:#e4fbef;color:#08734f}.footer{text-align:center;color:#91a198;font-size:11px;padding:18px 8px 5px}.bubble{position:fixed;border-radius:50%;pointer-events:none;background:#7ce8bc88;transform:scale(0);animation:bubble .55s ease-out forwards;z-index:30}@keyframes bubble{to{transform:scale(1.8);opacity:0}}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:#173d30;color:white;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:750;z-index:40;transition:.25s;box-shadow:var(--shadow);white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.grid{gap:9px}.card{padding:11px}.food-emoji{height:78px;font-size:42px}.title{font-size:25px}.auth-card{padding:22px}.head-row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="splash"><div class="splash-inner"><div class="logo">🍢</div><div class="splash-name">KEDAI MBA ANA</div><div class="splash-sub">Jajan enak, harga bersahabat ❤️</div></div></div>
+
+<section id="auth">
+ <div class="auth-card">
+  <div class="auth-brand"><div class="auth-logo">🍢</div><h1>Halo, selamat datang!</h1><p>Masuk dulu, lalu pilih jajanan favoritmu.</p></div>
+  <div class="tabs"><button id="login-tab" class="active" onclick="switchAuth('login')">Masuk</button><button id="signup-tab" onclick="switchAuth('signup')">Daftar</button></div>
+  <form id="auth-form" onsubmit="submitAuth(event)">
+   <div class="field" id="name-field" style="display:none"><label>Nama kamu</label><input id="auth-name" autocomplete="name" placeholder="Masukkan nama pengguna"></div>
+   <div class="field"><label>Nama pengguna</label><input id="auth-username" type="text" autocomplete="username" placeholder="Buat nama pengguna" required></div>
+   <div class="field"><label>Kata sandi</label><input id="auth-password" type="password" minlength="4" autocomplete="current-password" placeholder="Minimal 4 karakter" required></div>
+   <div class="auth-error" id="auth-error"></div>
+   <button class="primary" id="auth-submit" type="submit">Masuk ke Kedai</button>
+  </form>
+  <p class="auth-note">Akun demo tersimpan hanya di browser perangkat ini. Jangan gunakan kata sandi penting. Untuk akun sungguhan diperlukan server/backend yang aman.</p>
+ </div>
+</section>
+
+<div id="app" style="display:none">
+<header><div class="head"><div class="head-row"><div><div class="brand">SELAMAT DATANG DI</div><div class="title">KEDAI MBA ANA</div><div class="sub">Jajan enak, harga bersahabat ❤️</div></div><div style="text-align:right"><div class="user-chip" id="welcome-user">Hai!</div><button class="logout" onclick="logout()">Keluar akun</button></div></div></div></header>
+<main>
+ <div class="section-title">🍢 Pilih Menu</div>
+ <div class="grid">
+  <section class="card"><div class="food-emoji">🍡</div><div class="food-name">Bakso Bakar</div><div class="price">Rp1.000 <span style="font-size:11px;color:#71847c;font-weight:500">/ tusuk</span></div><label>Level pedas</label><select id="spicy-bakso"><option>Level 0 - Tidak pedas</option><option>Level 1 - Sedikit pedas</option><option>Level 2 - Sedang</option><option>Level 3 - Pedas</option><option>Level 4 - Sangat pedas</option><option>Level 5 - Extra pedas</option></select><label>Jumlah tusuk</label><div class="stepper"><button type="button" onclick="changeQty('qty-bakso',-1)">−</button><input id="qty-bakso" type="number" min="1" value="1"><button type="button" onclick="changeQty('qty-bakso',1)">+</button></div><button class="add" onclick="addItem('Bakso Bakar',1000,'tusuk','spicy-bakso','qty-bakso')">+ Tambah ke keranjang</button></section>
+  <section class="card"><div class="food-emoji">🌭</div><div class="food-name">Sosis Bakar</div><div class="price">Rp1.000 <span style="font-size:11px;color:#71847c;font-weight:500">/ tusuk</span></div><label>Level pedas</label><select id="spicy-sosis"><option>Level 0 - Tidak pedas</option><option>Level 1 - Sedikit pedas</option><option>Level 2 - Sedang</option><option>Level 3 - Pedas</option><option>Level 4 - Sangat pedas</option><option>Level 5 - Extra pedas</option></select><label>Jumlah tusuk</label><div class="stepper"><button type="button" onclick="changeQty('qty-sosis',-1)">−</button><input id="qty-sosis" type="number" min="1" value="1"><button type="button" onclick="changeQty('qty-sosis',1)">+</button></div><button class="add" onclick="addItem('Sosis Bakar',1000,'tusuk','spicy-sosis','qty-sosis')">+ Tambah ke keranjang</button></section>
+  <section class="card"><div class="food-emoji">🍢</div><div class="food-name">Sate Ayam</div><div class="price">Rp10.000 <span style="font-size:11px;color:#71847c;font-weight:500">/ porsi</span></div><label>Level pedas</label><select id="spicy-sate"><option>Level 0 - Tidak pedas</option><option>Level 1 - Sedikit pedas</option><option>Level 2 - Sedang</option><option>Level 3 - Pedas</option><option>Level 4 - Sangat pedas</option><option>Level 5 - Extra pedas</option></select><label>Jumlah porsi</label><div class="stepper"><button type="button" onclick="changeQty('qty-sate',-1)">−</button><input id="qty-sate" type="number" min="1" value="1"><button type="button" onclick="changeQty('qty-sate',1)">+</button></div><button class="add" onclick="addItem('Sate Ayam',10000,'porsi','spicy-sate','qty-sate')">+ Tambah ke keranjang</button></section>
+  <section class="card"><div class="food-emoji">🥤</div><div class="food-name">Pop Ice</div><div class="price">Rp6.000 <span style="font-size:11px;color:#71847c;font-weight:500">/ cup</span></div><label>Varian rasa</label><input id="flavor-pop" type="text" placeholder="Cokelat, mangga..."><label>Jumlah cup</label><div class="stepper"><button type="button" onclick="changeQty('qty-pop',-1)">−</button><input id="qty-pop" type="number" min="1" value="1"><button type="button" onclick="changeQty('qty-pop',1)">+</button></div><button class="add" onclick="addPop()">+ Tambah ke keranjang</button></section>
+ </div>
+ <div class="section-title">🛒 Keranjang Pesanan</div><section class="cart"><div id="cart-list" class="empty">Keranjang masih kosong. Yuk pilih menu favoritmu!</div><div class="total"><span>Total</span><span id="total">Rp0</span></div></section>
+ <div class="section-title">📝 Data Pemesan</div><section class="cart"><label>Nama pembeli</label><input id="buyer" placeholder="Masukkan nama pengguna pembeli"><label>Catatan pesanan (opsional)</label><textarea id="note" rows="2" placeholder="Contoh: saus dipisah..."></textarea><button class="checkout" onclick="checkout()">💬 Pesan melalui WhatsApp</button><div id="notice" class="notice"></div><div class="hint">Pesanan akan disiapkan melalui WhatsApp setelah kamu mengirim pesan dan mendapat konfirmasi dari kedai.</div></section>
+ <details class="settings"><summary>⚙️ Pengaturan nomor WhatsApp kedai</summary><p>Masukkan nomor WhatsApp pemilik dengan kode negara 62. Contoh: 6281234567890 (tanpa tanda + atau angka 0 di depan).</p><label>Nomor WhatsApp pemilik</label><input id="wa-number" inputmode="numeric" placeholder="Contoh: 6281234567890"><button class="add" onclick="saveNumber()">Simpan nomor</button><p id="saved-msg"></p></details>
+ <footer class="footer">© Kedai Mba Ana · Dibuat dengan ❤️</footer>
+</main></div>
+<div id="toast" class="toast"></div>
+<script>
+let cart=[],authMode='login',toastTimer=null,lastSoundAt=0,audioContext=null;
+const rupiah=n=>'Rp'+n.toLocaleString('id-ID');
+function sound(freq=560,duration=.038,type='sine',volume=.012){
+  const now=Date.now(); if(now-lastSoundAt<85)return; lastSoundAt=now;
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    audioContext=audioContext||new C(); if(audioContext.state==='suspended')audioContext.resume();
+    const o=audioContext.createOscillator(),g=audioContext.createGain(),t=audioContext.currentTime;
+    o.type=type;o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.008);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    o.connect(g);g.connect(audioContext.destination);o.start(t);o.stop(t+duration+.01);
+  }catch(e){}
+}
+function orderSound(){sound(620,.09,'sine',.025);setTimeout(()=>sound(780,.11,'sine',.022),105);setTimeout(()=>sound(960,.14,'sine',.02),220)}
+function toast(msg,type='info'){
+  const t=document.getElementById('toast');clearTimeout(toastTimer);
+  const symbol=type==='success'?'✓':type==='error'?'!':'✦';
+  t.innerHTML='<span class="toast-icon" aria-hidden="true">'+symbol+'</span><span>'+escapeHtml(msg)+'</span>';
+  t.className='toast '+type+' show';
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function showSplashThen(callback){
+  const splash=document.getElementById('splash');
+  splash.classList.remove('hide');splash.style.display='grid';
+  setTimeout(()=>{splash.classList.add('hide');setTimeout(()=>{splash.style.display='none';if(callback)callback()},380)},3000);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  sound(560,.038,'sine',.012);
+  const size=22,d=document.createElement('span');d.className='bubble';
+  d.style.width=d.style.height=size+'px';d.style.left=(e.clientX-size/2)+'px';d.style.top=(e.clientY-size/2)+'px';
+  document.body.appendChild(d);setTimeout(()=>d.remove(),600);
+});
+function switchAuth(mode){
+  authMode=mode;document.getElementById('login-tab').classList.toggle('active',mode==='login');
+  document.getElementById('signup-tab').classList.toggle('active',mode==='signup');
+  document.getElementById('name-field').style.display=mode==='signup'?'block':'none';
+  document.getElementById('auth-name').required=mode==='signup';
+  document.getElementById('auth-submit').textContent=mode==='login'?'Masuk ke Kedai':'Buat Akun';
+  document.getElementById('auth-error').textContent='';
+}
+function getUsers(){try{return JSON.parse(localStorage.getItem('kedaiMbaAnaUsers')||'{}')}catch(e){return {}}}
+function submitAuth(e){
+  e.preventDefault();
+  const username=document.getElementById('auth-username').value.trim().toLowerCase();
+  const pass=document.getElementById('auth-password').value;
+  const name=document.getElementById('auth-name').value.trim();
+  const err=document.getElementById('auth-error');let users=getUsers();
+  if(!username||!pass){err.textContent='Nama pengguna dan kata sandi wajib diisi.';toast('Lengkapi data masuk terlebih dahulu','error');return}
+  if(authMode==='signup'){
+    if(!name){err.textContent='Nama pengguna belum diisi.';toast('Nama pengguna belum diisi','error');return}
+    if(users[username]){err.textContent='Nama pengguna sudah digunakan.';toast('Nama pengguna sudah terdaftar','error');return}
+    users[username]={name,password:pass};localStorage.setItem('kedaiMbaAnaUsers',JSON.stringify(users));
+    document.getElementById('auth').style.display='none';
+    showSplashThen(()=>{enterApp(name,username);toast('Pendaftaran berhasil!','success')});
+  }else{
+    if(!users[username]||users[username].password!==pass){err.textContent='Nama pengguna atau kata sandi tidak cocok.';toast('Nama pengguna atau kata sandi salah','error');return}
+    document.getElementById('auth').style.display='none';
+    showSplashThen(()=>{enterApp(users[username].name,username);toast('Berhasil login. Selamat datang!','success')});
+  }
+}
+function enterApp(name,username){
+  localStorage.setItem('kedaiMbaAnaSession',JSON.stringify({name,username}));
+  document.getElementById('auth').style.display='none';document.getElementById('app').style.display='block';
+  document.getElementById('welcome-user').textContent='Hai, '+name+' 👋';document.getElementById('buyer').value=name;
+}
+function logout(){
+  localStorage.removeItem('kedaiMbaAnaSession');cart=[];render();
+  document.getElementById('app').style.display='none';document.getElementById('auth').style.display='flex';
+  document.getElementById('auth-form').reset();switchAuth('login');toast('Kamu sudah keluar','info');
+}
+function changeQty(id,amount){const input=document.getElementById(id),current=parseInt(input.value,10)||1;input.value=Math.max(1,current+amount)}
+function addItem(name,price,unit,spicyId,qtyId){
+  const qty=parseInt(document.getElementById(qtyId).value,10);
+  if(!Number.isInteger(qty)||qty<1){toast('Jumlah minimal 1 ya','error');return}
+  const spicy=document.getElementById(spicyId).value;cart.push({name,price,unit,qty,detail:spicy});render();toast(name+' masuk keranjang','success');
+}
+function addPop(){
+  const flavor=document.getElementById('flavor-pop').value.trim(),qty=parseInt(document.getElementById('qty-pop').value,10);
+  if(!flavor){toast('Pilih rasa Pop Ice dulu ya','error');return}
+  if(!Number.isInteger(qty)||qty<1){toast('Jumlah minimal 1 ya','error');return}
+  cart.push({name:'Pop Ice',price:6000,unit:'cup',qty,detail:'Rasa: '+flavor});render();toast('Pop Ice masuk keranjang','success');
+}
+function render(){
+  const el=document.getElementById('cart-list');
+  if(!cart.length){el.className='empty';el.textContent='Keranjang masih kosong. Yuk pilih menu favoritmu!'}
+  else{el.className='';el.innerHTML=cart.map((x,i)=>`<div class="cart-row"><div class="item-info"><strong>${escapeHtml(x.name)} × ${x.qty} ${x.unit}</strong><small>${escapeHtml(x.detail)} · ${rupiah(x.price*x.qty)}</small></div><button class="remove" onclick="removeItem(${i})">Hapus</button></div>`).join('')}
+  document.getElementById('total').textContent=rupiah(cart.reduce((s,x)=>s+x.price*x.qty,0));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function removeItem(i){cart.splice(i,1);render();toast('Item berhasil dihapus','success')}
+function saveNumber(){
+  let n=document.getElementById('wa-number').value.replace(/\D/g,'');if(n.startsWith('0'))n='62'+n.slice(1);
+  if(!n.startsWith('62')||n.length<10){toast('Periksa format nomor WhatsApp','error');return}
+  document.getElementById('wa-number').value=n;localStorage.setItem('kedaiMbaAnaWA',n);
+  document.getElementById('saved-msg').textContent='Nomor WhatsApp tersimpan di browser ini.';toast('Nomor WhatsApp tersimpan','success');
+}
+function checkout(){
+  const notice=document.getElementById('notice');
+  if(!cart.length){notice.style.display='block';notice.textContent='Keranjang masih kosong. Tambahkan menu terlebih dahulu.';toast('Keranjang masih kosong','error');return}
+  const buyer=document.getElementById('buyer').value.trim();
+  if(!buyer){notice.style.display='block';notice.textContent='Isi nama pembeli terlebih dahulu.';toast('Nama pembeli belum diisi','error');return}
+  const wa=localStorage.getItem('kedaiMbaAnaWA')||document.getElementById('wa-number').value.replace(/\D/g,'');
+  if(!wa){notice.style.display='block';notice.textContent='Nomor WhatsApp kedai belum diatur. Buka Pengaturan nomor WhatsApp kedai.';toast('Nomor WhatsApp belum diatur','error');return}
+  const lines=cart.map((x,i)=>`${i+1}. ${x.name} (${x.qty} ${x.unit})\n   ${x.detail}\n   ${rupiah(x.price*x.qty)}`),
+  total=cart.reduce((s,x)=>s+x.price*x.qty,0),note=document.getElementById('note').value.trim(),
+  msg=`Halo Kedai Mba Ana, saya ingin memesan:\n\nNama: ${buyer}\n\n${lines.join('\n\n')}\n\nTOTAL: ${rupiah(total)}${note?'\n\nCatatan: '+note:''}\n\nMohon konfirmasi pesanannya. Terima kasih.`;
+  notice.className='notice success';notice.style.display='block';notice.textContent='Siap! WhatsApp akan dibuka untuk mengirim pesananmu.';
+  orderSound();toast('Pesanan siap dikirim ke WhatsApp','success');window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(msg),'_blank');
+}
+window.addEventListener('load',()=>{
+  const session=localStorage.getItem('kedaiMbaAnaSession');
+  const saved=localStorage.getItem('kedaiMbaAnaWA');if(saved)document.getElementById('wa-number').value=saved;
+  showSplashThen(()=>{
+    if(session){try{const s=JSON.parse(session);enterApp(s.name,s.username||s.email||'')}catch(e){document.getElementById('auth').style.display='flex'}}
+    else document.getElementById('auth').style.display='flex';
+  });
+});
+</script>
+</body>
+</html>
